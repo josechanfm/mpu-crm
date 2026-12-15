@@ -89,7 +89,7 @@ class EbookController extends Controller
 
     public function show($id)
     {
-        dd($id);
+        dd(auth()->user()->roles, auth()->user()->permissions, $id);
     }
 
     function create_flip_book($ebook, $file, $template='book1'){
