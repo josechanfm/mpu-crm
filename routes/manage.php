@@ -121,11 +121,11 @@ Route::group([
 // ==========================================
     // EBOOK ROUTES (Protected by 'ebook' permission)
     // ==========================================
-    // Route::middleware(['permission:ebook'])->group(function () {
+    Route::middleware(['permission:ebook'])->group(function () {
         Route::resource('ebooks',App\Http\Controllers\Ebook\EbookController::class)->names('manage.ebooks');
         Route::get('ebooks/worker-health',[App\Http\Controllers\Ebook\EbookController::class,'workerHealth'])->name('manage.ebooks.health');
         Route::get('ebooks/help',[App\Http\Controllers\Ebook\EbookController::class,'help'])->name('manage.ebooks.help');
-    // });   
+    });   
 
     Route::resource('shorteners',\App\Http\Controllers\Department\ShortenerController::class)->names('manage.shorteners');
 });
